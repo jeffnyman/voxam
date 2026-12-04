@@ -43,8 +43,8 @@ project for each of the library and the desktop. It needs the
 .NET SDK named in `csharp/global.json` and nothing else; the
 Python toolchain never sees it and the wheel never carries it.
 Its gate is the Python's, translated: warnings are errors,
-formatting is checked, and the tests enforce 100% line and branch
-coverage through coverlet's threshold. The desktop's suite runs on
+formatting is checked, and the tests enforce 100% line and 99.5%
+branch coverage through coverlet's threshold. The desktop's suite runs on
 Avalonia's headless platform, which renders real frames without a
 window, so the glass is measured at the same gate as the core.
 

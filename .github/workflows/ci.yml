@@ -195,6 +195,31 @@ jobs:
       - name: Test at the coverage threshold
         run: dotnet test csharp -c Release --no-build
 
+      # When the gate fails, say where. Coverlet reports only totals,
+      # and a branch a runner stops reaching is invisible locally, so
+      # this names every line short of full branch coverage straight
+      # from the reports, with no rerun needed to find it.
+      - name: Name the branches the suite missed
+        if: failure()
+        shell: bash
+        run: |
+          py="$(command -v python3 || command -v python)"
+          "$py" - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
+
+          for report in sorted(glob.glob("csharp/*.Tests/coverage/coverage.cobertura.xml")):
+              print(f"== {report}")
+              seen = set()
+              for cls in ET.parse(report).iter("class"):
+                  for line in cls.find("lines"):
+                      covered = line.get("condition-coverage")
+                      key = (cls.get("filename"), line.get("number"))
+                      if covered and not covered.startswith("100%") and key not in seen:
+                          seen.add(key)
+                          print(f"{key[0]}:{key[1]}  {covered}")
+          PY
+
       - name: Publish NativeAOT
         run: dotnet publish csharp/Voxam.Cli -c Release -o csharp/publish
 

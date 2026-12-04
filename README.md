@@ -31,7 +31,7 @@
 <p align="center">
   <a href="https://github.com/jeffnyman/voxam/actions/workflows/ci.yml"><img src="https://github.com/jeffnyman/voxam/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <img src="https://img.shields.io/badge/coverage%20(Python)-100%25-brightgreen.svg" alt="Python coverage: 100% line and branch, enforced in CI">
-  <img src="https://img.shields.io/badge/coverage%20(C%23)-100%25-brightgreen.svg" alt="C# coverage: 100% line and branch, enforced in CI">
+  <img src="https://img.shields.io/badge/coverage%20(C%23)-100%25-brightgreen.svg" alt="C# coverage: 100% line, 99.5% branch, enforced in CI">
   <a href="https://conventionalcommits.org"><img src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-green.svg" alt="Conventional Commits: 1.0.0"></a>
 </p>
 

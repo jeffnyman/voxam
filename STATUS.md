@@ -1341,8 +1341,8 @@ console executable answering `--accept SCRIPT` exactly as the
 Python does, down to the banner and the Blorb census. And
 `Voxam.Desktop`, a window on Avalonia playing the same stories.
 And the test projects, `Voxam.Core.Tests` at 1,237 tests and
-`Voxam.Desktop.Tests` at 50, each at 100% line and branch
-coverage enforced as a threshold the way the Python's suite is,
+`Voxam.Desktop.Tests` at 50, each at 100% line coverage and
+99.5% branch coverage enforced as a threshold,
 most of them driving tiny stories assembled by a builder in the
 test project rather than fixtures on disk. The desktop's own
 tests measure the pixels of frames the headless platform renders,
