@@ -100,6 +100,23 @@ public class EdgeTests
         Assert.Equal("7\nsevenok", ScaledStory(7, "seven", routinesOffset: 0x40, stringsOffset: 0x80));
     }
 
+    // Version 6 shares the header offsets with Version 7 but enters
+    // through a packed main routine, so it cannot ride ScaledStory.
+    [Fact]
+    public void VersionSixAddsTheStringsOffset()
+    {
+        var b = new StoryBuilder(6) { StringsOffset = 0x80 };
+        b.AlignCode();
+        var text = b.Here;
+        b.Raw(StoryBuilder.ZString("six"));
+        b.AlignCode();
+        var main = b.Routine(0);
+        b.Op1(0xD, Arg.Large(b.PackedString(text)));
+        b.Quit();
+        b.InitialPc = main;
+        Assert.Equal("six", Session.Run(b).Output);
+    }
+
     [Fact]
     public void VersionEightScalesByEight()
     {

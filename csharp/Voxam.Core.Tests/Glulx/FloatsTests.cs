@@ -342,6 +342,26 @@ public sealed class FloatsTests
         Assert.Equal(0x80000000u, machine.Memory.ReadWord(0x144));
     }
 
+    // A quotient too wide for the high word alone is no zero, so dmodq
+    // leaves it as it stands. 2^33 + 1 carries its last bit in the low
+    // word, which no sweep value is guaranteed to on every platform.
+    [Fact]
+    public void AWideQuotientKeepsItsLowWord()
+    {
+        var (ah, al) = Floats.EncodeWide(8589934593.0);
+        var (bh, bl) = Floats.EncodeWide(1.0);
+        var program = new GlulxProgram();
+        program.Op(Op.Dmodq, Modes.Word(ah), Modes.Word(al), Modes.Word(bh), Modes.Word(bl),
+            Modes.Memory(0x140), Modes.Memory(0x144));
+        program.Op(Op.Quit);
+        var machine = program.Booted();
+        machine.Run();
+
+        Assert.NotEqual(0u, al);
+        Assert.Equal(al, machine.Memory.ReadWord(0x140));
+        Assert.Equal(ah, machine.Memory.ReadWord(0x144));
+    }
+
     // A NaN result with its sign bit cleared; everything else as it
     // stands. Which NaN an operation produces is not something the
     // specification fixes, so it is not something a digest may carry.
